@@ -4,7 +4,7 @@ Welcome to the Turoad wiki!
 
 + [MVP List](mvp-list)
 + [Database Schema](database-schema)
-+ [Routes](routes)
++ [Backend Routes](backend-routes)
 + [Sample State](sample-state)
-+ [Component Hierarchy](component-hierarchy)
++ [Frontend Routes and Components](frontend-routes-and-components)
 + [Wireframes](wireframes)
