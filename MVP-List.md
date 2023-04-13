@@ -15,16 +15,19 @@ Turoad, a Turo clone, is an application that allows 'driver' users to rent cars 
 ### 4. Reservations (04/26, 2 days)
 * Logged-in drivers can book a car
 * Logged-in drivers receive a booking confirmation via email and on the webpage
+* Booked cars are no longer available in search on their booked dates
 
-### 5. Locations (04/28, 1 day)
-* x
-* x
+### 5. Locations (04/28, 2 days)
+* Car search results show up on a google map
+* Car listings are accessible by clicking their pin on the google map
+* Moving the google map allows a site visitor to update the geo search parameter and see new car results
+* Car show pages include google map of car's approximate location
 
-### 6. Reviews (04/29, 1 day)
+### 6. Reviews (04/30, 1 day)
 * Logged-in drivers can leave reviews and star ratings for cars they rented
 * Reviews and star ratings appear on the car's show page and are viewable to all site visitors
 
 ### 7. Production README (04/30, 0.5 days)
 
-### BONUS: Driver/Host profiles
 ### BONUS: Driver/Host messaging
+### BONUS: Driver/Host profiles
