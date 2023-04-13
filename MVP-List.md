@@ -1,4 +1,4 @@
-Turoad, a Turo clone, is an application that allows 'driver' users to rent cars from 'host' users. It allows car search and reservation, ratings for cars, drivers, and hosts, and driver/host messaging.
+Caro, a Turo clone, is an application that allows 'driver' users to rent cars from 'host' users. It allows car search and reservation, ratings for cars, drivers, and hosts, and driver/host messaging.
 
 ###  1. Hosting (04/21/2023)
 
