@@ -26,7 +26,6 @@
 
 ***
 
-
 ## `cars`
 
 |column name         | date type | details                        |   
@@ -36,8 +35,11 @@
 | `model`            | string    | not null                       |     
 | `year`             | integer   | not null                       |
 | `trim`             | string    | not null                       |
+| `category`         | string    | not null                       |
 | `features`         | text      | array:true, default: []        |      
-| `description`      | text      | not null                       |    
+| `description`      | text      | not null                       |
+| `daily_rate`       | integer   | not null                       |  
+| `location`         | text      | array:true.                    |  
 | `host_id`          | bigint    | not null, indexed, foreign key |   
 | `created_at`       | datetime  | not null                       |   
 | `updated_at`       | datetime  | not null                       |   
@@ -49,3 +51,67 @@
 * has_many `car_reviews`
 
 ***
+
+## `trips` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |   
+| `start_date`       | datetime  | not null                       |
+| `end_date`         | datetime  | not null                       |
+| `start_hour`       | integer   | not null                       |
+| `end_hour`         | integer   | not null                       |
+| `add_ons`          | text      | array:true, default: []        |
+| `insurance`        | string    | not null                       |
+| `price`            | integer   | not null                       |      
+| `driver_id`        | bigint    | not null, indexed, foreign key |   
+| `car_id`           | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+
+* `driver_id` references `users`
+* index on `driver_id`
+* belongs_to `driver`
+* `car_id` references `cars`
+* index on `car_id`
+* belongs_to `car`
+
+***
+
+## `car_reviews` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |   
+| `star_rating`      | integer   | not null                       |
+| `review`           | text      | not null                       |
+| `driver_id`        | bigint    | not null, indexed, foreign key |   
+| `car_id`           | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+
+* `driver_id` references `users`
+* index on `driver_id`
+* belongs_to `driver`
+* `car_id` references `cars`
+* index on `car_id`
+* belongs_to `car`
+
+***
+
+## `car_favorites` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |   
+| `driver_id`        | bigint    | not null, indexed, foreign key |   
+| `car_id`           | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+
+* `driver_id` references `users`
+* index on `driver_id`
+* belongs_to `driver`
+* `car_id` references `cars`
+* index on `car_id`
+* belongs_to `car`
