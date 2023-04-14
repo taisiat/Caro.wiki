@@ -30,4 +30,6 @@ Caro, a Turo clone, is an application that allows 'driver' users to rent cars fr
 ### 7. Production README (04/30, 0.5 days)
 
 ### BONUS: Driver/Host messaging
+### BONUS: Listing a car
 ### BONUS: Driver/Host profiles
+### BONUS: Drivers can like cars
