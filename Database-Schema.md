@@ -2,7 +2,7 @@
 
 ## `users`
 
-| column name     | date type | details                   |   |
+| **column name     | date type | details  **                 |   |
 |-----------------|-----------|---------------------------|---|
 | `id`            | bigint    | not null, primary key     |   |
 | username        | string    | not null, indexed, unique |   |
