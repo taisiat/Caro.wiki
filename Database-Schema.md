@@ -24,6 +24,9 @@
 * has_many `car_reviews`
 * has_many `cars`
 
+***
+
+
 ## `cars`
 
 |column name         | date type | details                        |   
@@ -44,3 +47,5 @@
 * belongs_to `host`
 * has_many `trips`
 * has_many `car_reviews`
+
+***
