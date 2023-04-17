@@ -1,1 +1,125 @@
-WIP
+``` js
+{
+	entities: {
+		users: {
+            1: {
+                id: 1,
+                username: "Dom_Torreto_1",
+                first_name: "Vin",
+                last_name: "Diesel",
+                approved_to_drive: false,
+                badges: [1, 2, 3],
+                email: "vin@diesel.com",
+                phone_number: "111-111-1111",
+                created_at: "2021-05-01T00:00:00.000Z"
+            }
+        },
+		cars: {
+            1: {
+                id: 1,
+                plate_number: "2JRI424",
+                make: "Dodge",
+                model: "Charger",
+                year: 1970,
+                trim: "SRT",
+                mpg: 15,
+                body_style: "Sedan",
+                seats: 5,
+                category: "Muscle Car",
+                automatic: true,
+                features: [1, 2, 3],
+                description: "Designed by Sean Smith and built to absolute perfection (as far as some beliefs) by SpeedKore. Featured as a minor car character in “The Fate of the Furious” and slightly more prominently in “F9” (aka “F9: The Fast Saga” or “Fast & Furious 9”). Gifted to Vin Diesel as a birthday present from the cast.",
+                guidelines: "Please return the car in the same condition as you received it. No smoking, no pets, no off-roading, no speeding",
+                'daily_rate': 1000,
+                locaation: [37.92836210660829, -122.35291441475073],
+                active: true,
+                host_id: 1
+                created_at: "2021-05-01T00:00:00.000Z"
+            }
+        },
+        trips: {
+            1: {
+                id: 1,
+                status: "pending",
+                start_date: "2021-05-05",
+                end_date: "2021-05-08",
+                start_hour: 12,
+                end_hour: 8,
+                extras: [1, 2, 3],
+                protection_plan: "standard protection plan",
+                payment_method: "credit card",
+                promo_code: "F9",
+                price: 3000,
+                driver_id: 2,
+                car_id: 1,
+                created_at: "2021-05-01T00:00:00.000Z"
+            }
+        },
+        carReviews: {
+            1:{
+                id: 1,
+                star_rating: 5,
+                review: "This car is amazing!",
+                driver_id: 2,
+                car_id: 1,
+                created_at: "2021-05-01T00:00:00.000Z"
+            }
+        },
+        carFavorites: {
+            1: {
+                id: 1,
+                driver_id: 2,
+                car_id: 1
+            }
+        },
+        userbadges: {
+            1: {
+                id: 1,
+                title: "All-Star Hosts",
+                description: "All-Star Hosts are the most experienced and responsive hosts on Turo. These outstanding hosts have completed at least 10 trips in the last year, and consistently go the extra mile, earning excellent reviews from guests."
+            },
+            2: {
+                id: 2,
+                title: "Cleaning & disinfection training",
+                description: "This host has completed training on enhanced cleaning and disinfection practices that use the latest recommendations compiled from the CDC, EPA, WHO, and vehicle detailing experts."
+            }
+        },
+        carFeatures: {
+            1: {
+                id: 1,
+                title: "Must be 21+ to book"
+            }
+            2: {
+                id: 2,
+                title: "Backup camera"
+            }
+        },
+        tripExtras: {
+            1: {
+                id: 1,
+                title: "Child safety seat",
+                description: "",
+                price: 35
+            },
+            2: {
+                id: 2,
+                title: "Prepaid refuel",
+                description: "Save time, make drop-off a breeze, and avoid additional fees by adding this Extra, which allows you to return my car at any fuel level. Price includes up to a full tank of gas.",
+                price: 80
+            }
+        }
+	},
+	session: {
+		currentUser: 1
+	},
+	ui: {
+		modalOpen: true
+	},
+	errors: {
+		userErrors: [],
+		sessionErrors: [],
+		tripErrors: [],
+        carReviewErrors: [],
+	}
+}
+```
