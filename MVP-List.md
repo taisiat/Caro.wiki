@@ -6,16 +6,17 @@ Caro, a Turo clone, is an application that allows 'driver' users to rent cars fr
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (finalizing car reservations, leaving reviews, messaging hosts)
+* Users are prompted with a login/signup modal when trying to access actions that are only for logged-in users
 
 ### 3. Listings (04/24, 2 days)
-* Site visitors can search for cars by location, date, and car type
+* Site visitors can search for cars by location, date/time ranges, and car type
 * Site visitors can see car listings that meet their search criteria
 * Site visitors can click into car listings to see each car's show page
 
 ### 4. Reservations (04/26, 2 days)
 * Logged-in drivers can book a car
 * Logged-in drivers receive a booking confirmation via email and on the webpage
-* Booked cars are no longer available in search on their booked dates
+* Booked cars are no longer available in search on their booked times
 
 ### 5. Locations (04/28, 2 days)
 * Car search results show up on a google map
@@ -30,6 +31,6 @@ Caro, a Turo clone, is an application that allows 'driver' users to rent cars fr
 ### 7. Production README (04/30, 0.5 days)
 
 ### BONUS: Driver/Host messaging
-### BONUS: Listing a car
+### BONUS: Host ability to list a car
 ### BONUS: Driver/Host profiles
 ### BONUS: Drivers can like cars
