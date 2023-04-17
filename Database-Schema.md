@@ -47,6 +47,7 @@
 | `guidelines`       | text      | not null                       |
 | `daily_rate`       | integer   | not null                       |  
 | `location`         | text      | array:true                     |  
+| `active`           | boolean   | not null, default:true         |  
 | `host_id`          | bigint    | not null, indexed, foreign key |   
 | `created_at`       | datetime  | not null                       |   
 | `updated_at`       | datetime  | not null                       |   
@@ -64,7 +65,8 @@
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |   
+| `id`               | bigint    | not null, primary key          |  
+| `status`           | string    | not null                       | 
 | `start_date`       | datetime  | not null                       |
 | `end_date`         | datetime  | not null                       |
 | `start_hour`       | integer   | not null                       |
