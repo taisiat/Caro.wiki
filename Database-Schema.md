@@ -6,8 +6,8 @@
 |--------------------|-----------|---------------------------|
 | `id`               | bigint    | not null, primary key     |   
 | `username`         | string    | not null, indexed, unique |  
-| `f_name`           | string    | not null                  |   
-| `l_name`           | string    | not null                  |    
+| `first_name`       | string    | not null                  |   
+| `last_name`        | string    | not null                  |    
 | `approved_to_drive`| boolean   | not null                  |  
 | `badges`           | text      | array:true, default: []   |      
 | `email`            | string    | not null, indexed, unique |   
@@ -23,6 +23,7 @@
 * has_many `car_favorites`
 * has_many `car_reviews`
 * has_many `cars`
+* badges array includes IDs of user badges whose value is mapped in `user_badges` table
 
 ***
 
@@ -35,11 +36,14 @@
 | `model`            | string    | not null                       |     
 | `year`             | integer   | not null                       |
 | `trim`             | string    | not null                       |
+| `mpg`              | integer   | not null                       |
+| `body_style`       | string    | not null                       |
+| `seats`            | integer   | not null                       |
 | `category`         | string    | not null                       |
 | `features`         | text      | array:true, default: []        |      
 | `description`      | text      | not null                       |
 | `daily_rate`       | integer   | not null                       |  
-| `location`         | text      | array:true.                    |  
+| `location`         | text      | array:true                     |  
 | `host_id`          | bigint    | not null, indexed, foreign key |   
 | `created_at`       | datetime  | not null                       |   
 | `updated_at`       | datetime  | not null                       |   
@@ -49,6 +53,7 @@
 * belongs_to `host`
 * has_many `trips`
 * has_many `car_reviews`
+* `features` array includes IDs of car features whose value is mapped in `car_features` table
 
 ***
 
@@ -75,6 +80,7 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
+* `add_ons` array includes IDs of trip add-ons whose value is mapped in `trip_add_ons` table
 
 ***
 
@@ -115,3 +121,37 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
+
+
+***
+
+## `user_badges`
+
+|column name         | date type | details               |   
+|--------------------|-----------|-----------------------|
+| `id`               | bigint    | not null, primary key |   
+| `description`      | string    | not null              |   
+| `created_at`       | datetime  | not null              |   
+| `updated_at`       | datetime  | not null              |   
+
+***
+
+## `car_features`
+
+|column name         | date type | details               |   
+|--------------------|-----------|-----------------------|
+| `id`               | bigint    | not null, primary key |   
+| `description`      | string    | not null              |   
+| `created_at`       | datetime  | not null              |   
+| `updated_at`       | datetime  | not null              |   
+
+***
+
+## `trip_add_ons`
+
+|column name         | date type | details               |   
+|--------------------|-----------|-----------------------|
+| `id`               | bigint    | not null, primary key |   
+| `description`      | string    | not null              |   
+| `created_at`       | datetime  | not null              |   
+| `updated_at`       | datetime  | not null              |   
