@@ -42,6 +42,7 @@
 | `category`         | string    | not null                       |
 | `features`         | text      | array:true, default: []        |      
 | `description`      | text      | not null                       |
+| `guidelines`       | text      | not null                       |
 | `daily_rate`       | integer   | not null                       |  
 | `location`         | text      | array:true                     |  
 | `host_id`          | bigint    | not null, indexed, foreign key |   
@@ -66,8 +67,10 @@
 | `end_date`         | datetime  | not null                       |
 | `start_hour`       | integer   | not null                       |
 | `end_hour`         | integer   | not null                       |
-| `add_ons`          | text      | array:true, default: []        |
-| `insurance`        | string    | not null                       |
+| `extras`           | text      | array:true, default: []        |
+| `protection_plan`  | string    | not null                       |
+| `payment_method`   | string    | not null                       |
+| `promo_code`       | string    |                                |
 | `price`            | integer   | not null                       |      
 | `driver_id`        | bigint    | not null, indexed, foreign key |   
 | `car_id`           | bigint    | not null, indexed, foreign key |   
@@ -80,7 +83,7 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
-* `add_ons` array includes IDs of trip add-ons whose value is mapped in `trip_add_ons` table
+* `extras` array includes IDs of trip add-ons whose value is mapped in `trip_extras` table
 
 ***
 
@@ -147,7 +150,7 @@
 
 ***
 
-## `trip_add_ons`
+## `trip_extras`
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
