@@ -8,10 +8,10 @@
 | `username`         | string    | not null, indexed, unique |  
 | `first_name`       | string    | not null                  |   
 | `last_name`        | string    | not null                  |    
-| `approved_to_drive`| boolean   | not null                  |  
+| `approved_to_drive`| boolean   | not null, default:false   |  
 | `badges`           | text      | array:true, default: []   |      
 | `email`            | string    | not null, indexed, unique |   
-| `phone`            | string    | not null                  |   
+| `phone_number`     | string    | not null                  |   
 | `password_digest`  | string    | not null                  |   
 | `session_token`    | string    | not null, indexed, unique |   
 | `created_at`       | datetime  | not null                  |   
@@ -42,6 +42,7 @@
 | `body_style`       | string    | not null                       |
 | `seats`            | integer   | not null                       |
 | `category`         | string    | not null                       |
+| `automatic`        | boolean   | not null, default:true         |
 | `features`         | text      | array:true, default: []        |      
 | `description`      | text      | not null                       |
 | `guidelines`       | text      | not null                       |
@@ -136,8 +137,9 @@
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
-| `id`               | bigint    | not null, primary key |   
-| `description`      | string    | not null              |   
+| `id`               | bigint    | not null, primary key |  
+| `title`            | string    | not null              |   
+| `description`      | text      | not null              |   
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
 
@@ -148,7 +150,7 @@
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
 | `id`               | bigint    | not null, primary key |   
-| `description`      | string    | not null              |   
+| `title`            | string    | not null              |   
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
 
@@ -159,6 +161,8 @@
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
 | `id`               | bigint    | not null, primary key |   
-| `description`      | string    | not null              |   
+| `title`            | string    | not null              |   
+| `description`      | text      |                       | 
+| `price`            | integer   | not null              |     
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
