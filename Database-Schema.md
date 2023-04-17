@@ -11,6 +11,7 @@
 | `approved_to_drive`| boolean   | not null                  |  
 | `badges`           | text      | array:true, default: []   |      
 | `email`            | string    | not null, indexed, unique |   
+| `phone`            | string    | not null                  |   
 | `password_digest`  | string    | not null                  |   
 | `session_token`    | string    | not null, indexed, unique |   
 | `created_at`       | datetime  | not null                  |   
@@ -31,7 +32,8 @@
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |   
+| `id`               | bigint    | not null, primary key          | 
+| `plate_number`     | string    | not null                       |     
 | `make`             | string    | not null                       |   
 | `model`            | string    | not null                       |     
 | `year`             | integer   | not null                       |
