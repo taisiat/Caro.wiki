@@ -29,9 +29,9 @@
                 automatic: true,
                 features: [1, 2, 3],
                 description: "Designed by Sean Smith and built to absolute perfection (as far as some beliefs) by SpeedKore. Featured as a minor car character in “The Fate of the Furious” and slightly more prominently in “F9” (aka “F9: The Fast Saga” or “Fast & Furious 9”). Gifted to Vin Diesel as a birthday present from the cast.",
-                guidelines: "Please return the car in the same condition as you received it. No smoking, no pets, no off-roading, no speeding",
-                'daily_rate': 1000,
-                locaation: [37.92836210660829, -122.35291441475073],
+                guidelines: "Please return the car in the same condition as you received it. No smoking, no pets, no off-roading, no speeding.",
+                daily_rate: 1000,
+                location: [37.92836210660829, -122.35291441475073],
                 active: true,
                 host_id: 1
                 created_at: "2021-05-01T00:00:00.000Z"
@@ -72,7 +72,7 @@
                 car_id: 1
             }
         },
-        userbadges: {
+        userBadges: {
             1: {
                 id: 1,
                 title: "All-Star Hosts",
