@@ -8,9 +8,9 @@
                 first_name: "Vin",
                 last_name: "Diesel",
                 approved_to_drive: false,
-                badges: [1, 2, 3],
                 email: "vin@diesel.com",
                 phone_number: "111-111-1111",
+                profile_pic_url: "https://i.imgur.com/example.jpg",
                 created_at: "2021-05-01T00:00:00.000Z"
             }
         },
@@ -27,9 +27,8 @@
                 seats: 5,
                 category: "Muscle Car",
                 automatic: true,
-                features: [1, 2, 3],
                 description: "Designed by Sean Smith and built to absolute perfection (as far as some beliefs) by SpeedKore. Featured as a minor car character in “The Fate of the Furious” and slightly more prominently in “F9” (aka “F9: The Fast Saga” or “Fast & Furious 9”). Gifted to Vin Diesel as a birthday present from the cast.",
-                guidelines: "Please return the car in the same condition as you received it. No smoking, no pets, no off-roading, no speeding.",
+                guidelines: "Please return the car in the same condition as you received it. No smoking, no pets, no off-roading, no speeding",
                 daily_rate: 1000,
                 location: [37.92836210660829, -122.35291441475073],
                 active: true,
@@ -45,7 +44,6 @@
                 end_date: "2021-05-08",
                 start_hour: 12,
                 end_hour: 8,
-                extras: [1, 2, 3],
                 protection_plan: "standard protection plan",
                 payment_method: "credit card",
                 promo_code: "F9",
@@ -72,7 +70,7 @@
                 car_id: 1
             }
         },
-        userBadges: {
+        badges: {
             1: {
                 id: 1,
                 title: "All-Star Hosts",
@@ -84,7 +82,14 @@
                 description: "This host has completed training on enhanced cleaning and disinfection practices that use the latest recommendations compiled from the CDC, EPA, WHO, and vehicle detailing experts."
             }
         },
-        carFeatures: {
+        userBadges:{
+            1: {
+                id: 1,
+                user_id: 1,
+                badge_id: 1
+            }
+        },
+        features: {
             1: {
                 id: 1,
                 title: "Must be 21+ to book"
@@ -94,7 +99,14 @@
                 title: "Backup camera"
             }
         },
-        tripExtras: {
+        carFeatures:{
+            1: {
+                id: 1,
+                car_id: 1,
+                feature_id: 1
+            }
+        },
+        extras: {
             1: {
                 id: 1,
                 title: "Child safety seat",
@@ -106,6 +118,27 @@
                 title: "Prepaid refuel",
                 description: "Save time, make drop-off a breeze, and avoid additional fees by adding this Extra, which allows you to return my car at any fuel level. Price includes up to a full tank of gas.",
                 price: 80
+            }
+        },
+        tripExtras:{
+            1: {
+                id: 1,
+                trip_id: 1,
+                extra_id: 1
+            }
+        },
+        carImages: {
+            1: {
+                id: 1,
+                car_id: 1,
+                image_url: "https://i.imgur.com/example.jpg"
+            }
+        },
+        icons: {
+            1: {
+                id: 1,
+                icon_id: 1,
+                image_url: "https://i.imgur.com/example.jpg"
             }
         }
 	},
