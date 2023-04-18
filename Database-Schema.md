@@ -9,9 +9,9 @@
 | `first_name`       | string    | not null                  |   
 | `last_name`        | string    | not null                  |    
 | `approved_to_drive`| boolean   | not null, default:false   |  
-| `badges`           | text      | array:true, default: []   |      
 | `email`            | string    | not null, indexed, unique |   
-| `phone_number`     | string    | not null                  |   
+| `phone_number`     | string    | not null                  |
+| `profile_pic_url`  | string    | not null                  |
 | `password_digest`  | string    | not null                  |   
 | `session_token`    | string    | not null, indexed, unique |   
 | `created_at`       | datetime  | not null                  |   
@@ -24,7 +24,7 @@
 * has_many `car_favorites`
 * has_many `car_reviews`
 * has_many `cars`
-* badges array includes IDs of user badges whose value is mapped in `user_badges` table
+* has_many `badges`
 
 ***
 
@@ -43,7 +43,6 @@
 | `seats`            | integer   | not null                       |
 | `category`         | string    | not null                       |
 | `automatic`        | boolean   | not null, default:true         |
-| `features`         | text      | array:true, default: []        |      
 | `description`      | text      | not null                       |
 | `guidelines`       | text      | not null                       |
 | `daily_rate`       | integer   | not null                       |  
@@ -58,7 +57,8 @@
 * belongs_to `host`
 * has_many `trips`
 * has_many `car_reviews`
-* `features` array includes IDs of car features whose value is mapped in `car_features` table
+* has_many `features`
+* has_many `car_images`
 
 ***
 
@@ -72,7 +72,6 @@
 | `end_date`         | datetime  | not null                       |
 | `start_hour`       | integer   | not null                       |
 | `end_hour`         | integer   | not null                       |
-| `extras`           | text      | array:true, default: []        |
 | `protection_plan`  | string    | not null                       |
 | `payment_method`   | string    | not null                       |
 | `promo_code`       | string    |                                |
@@ -88,7 +87,7 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
-* `extras` array includes IDs of trip add-ons whose value is mapped in `trip_extras` table
+* has_many `extras`
 
 ***
 
@@ -130,10 +129,9 @@
 * index on `car_id`
 * belongs_to `car`
 
-
 ***
 
-## `user_badges`
+## `badges`
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
@@ -145,7 +143,27 @@
 
 ***
 
-## `car_features`
+## `user_badges` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |  
+| `user_id`          | bigint    | not null, indexed, foreign key |   
+| `badge_id`         | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+ 
+* `user_id` references `users`
+* index on `user_id`
+* belongs_to `user`
+* `badge_id` references `badges`
+* index on `badge_id`
+* belongs_to `badge`
+* `badge_id` unique within scope of `user_id`
+
+***
+
+## `features`
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
@@ -156,7 +174,27 @@
 
 ***
 
-## `trip_extras`
+## `car_features` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |  
+| `car_id`           | bigint    | not null, indexed, foreign key |   
+| `feature_id`       | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+ 
+* `car_id` references `cars`
+* index on `car_id`
+* belongs_to `car`
+* `feature_id` references `features`
+* index on `feature_id`
+* belongs_to `feature`
+* `feature_id` unique within scope of `car_id`
+
+***
+
+## `extras`
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
@@ -166,3 +204,39 @@
 | `price`            | integer   | not null              |     
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
+
+***
+
+## `trip_extras` (joins table)
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |  
+| `trip_id`          | bigint    | not null, indexed, foreign key |   
+| `extra_id`         | bigint    | not null, indexed, foreign key |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+ 
+* `trip_id` references `trips`
+* index on `trip_id`
+* belongs_to `trip`
+* `extra_id` references `extras`
+* index on `extra_id`
+* belongs_to `extra`
+* `extra_id` unique within scope of `trip_id`
+
+***
+
+## `car_images`
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |  
+| `car_id`           | bigint    | not null, indexed, foreign key |   
+| `image_url`        | string    | not null                       |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+ 
+* `car_id` references `cars`
+* index on `car_id`
+* belongs_to `car`
