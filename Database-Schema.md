@@ -60,7 +60,7 @@
 
 ***
 
-## `trips` (joins table)
+## `trips`
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
@@ -90,7 +90,7 @@
 
 ***
 
-## `car_reviews` (joins table)
+## `car_reviews`
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
