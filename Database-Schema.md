@@ -109,6 +109,7 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
+* `car_id` unique within scope of `driver_id`
 
 ***
 
@@ -128,6 +129,7 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
+* `car_id` unique within scope of `driver_id`
 
 ***
 
@@ -140,6 +142,8 @@
 | `description`      | text      | not null              |   
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
+
+* has_one `icon`
 
 ***
 
@@ -171,6 +175,8 @@
 | `title`            | string    | not null              |   
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
+
+* has_one `icon`
 
 ***
 
@@ -204,6 +210,8 @@
 | `price`            | integer   | not null              |     
 | `created_at`       | datetime  | not null              |   
 | `updated_at`       | datetime  | not null              |   
+
+* has_one `icon`
 
 ***
 
@@ -240,3 +248,19 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
+
+***
+
+## `icons`
+
+|column name         | date type | details                        |   
+|--------------------|-----------|--------------------------------|
+| `id`               | bigint    | not null, primary key          |  
+| `icon_id`          | bigint    | not null, indexed, foreign key |   
+| `image_url`        | string    | not null                       |   
+| `created_at`       | datetime  | not null                       |   
+| `updated_at`       | datetime  | not null                       |   
+ 
+* `icon_id` references `extras` and `features` and `badges` (polymorphic)
+* index on `icon_id`
+* belongs_to `extra` and `feature` and `badge`
