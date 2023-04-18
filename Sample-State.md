@@ -1,5 +1,5 @@
 ``` js
-{
+{{
 	entities: {
 		users: {
             1: {
@@ -43,6 +43,7 @@
                 end_date: "2021-05-08",
                 start_hour: 12,
                 end_hour: 8,
+                delivery_info: "I will meet you at the airport.",
                 protection_plan: "standard protection plan",
                 payment_method: "credit card",
                 promo_code: "F9",
