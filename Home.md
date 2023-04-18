@@ -1,6 +1,6 @@
-Welcome to the Turoad wiki!
+Welcome to the Caro wiki!
 
-[Turoad Heroku] (not live yet)
+[Caro Heroku] (not live yet)
 
 + [MVP List](mvp-list)
 + [Database Schema](database-schema)
