@@ -4,7 +4,6 @@
 		users: {
             1: {
                 id: 1,
-                username: "Dom_Torreto_1",
                 first_name: "Vin",
                 last_name: "Diesel",
                 approved_to_drive: false,
