@@ -66,7 +66,7 @@
   * `CarIndexItem`
   * `UserProfileLinkComponent`
   * `SearchBarComponentMini`
-* `/reviews/:reviewId/edit
+* `/reviews/:reviewId/edit`
   * `ReviewForm`
   * `CarIndexItem`
   * `UserProfileLinkComponent`
