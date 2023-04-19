@@ -31,13 +31,11 @@
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
 | `id`               | bigint    | not null, primary key          | 
-| `plate_number`     | string    | not null                       |     
 | `make`             | string    | not null                       |   
 | `model`            | string    | not null                       |     
 | `year`             | integer   | not null                       |
-| `trim`             | string    | not null                       |
 | `mpg`              | integer   | not null                       |
-| `body_style`       | string    | not null                       |
+| `doors`            | integer   | not null                       |
 | `seats`            | integer   | not null                       |
 | `category`         | string    | not null                       |
 | `automatic`        | boolean   | not null, default:true         |
@@ -73,7 +71,6 @@
 | `delivery_info`    | text      | not null                       |
 | `protection_plan`  | string    | not null                       |
 | `payment_method`   | string    | not null                       |
-| `promo_code`       | string    |                                |
 | `price`            | integer   | not null                       |      
 | `driver_id`        | bigint    | not null, indexed, foreign key |   
 | `car_id`           | bigint    | not null, indexed, foreign key |   
