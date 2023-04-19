@@ -11,26 +11,27 @@
 * `DELETE /api/session` - log out
 
 ### Users
-* `GET /api/users` - returns user's information containing their own profile detail, their trips (dates and trip's car mini module - see below), their favorite cars (each with car mini-module)
+* `GET /api/users/:id` - returns one user's full profile information. Also pulls in associated trip IDs, badge IDs, and favorited car IDs.
+* `GET /api/users` - for all users returns subset of user data (name, account create date, verified to drive, and associated IDs for each user's badges and trips).
 * `POST /api/users` - sign up
 
 ### Cars
-* `GET /api/cars` - returns car index page information, with cars filtered by search criteria. Includes each car's car mini-module
-* `GET /api/cars/:id` - returns car's show page information containing its full detail, its car images, Host name / profile pic / badges, trips count, features, features icons, Host's badge icons, reviews
+* `GET /api/cars` - returns car index page information, with cars filtered by search criteria. Includes subset of car data (make, model, year, location, daily rate, and each car's associated IDs for trips, Host, reviews, images).
+* `GET /api/cars/:id` - returns car's show page information containing its full detail, including associated IDs for features, trips, Host, reviews, images.
 
 ### Trips
-* `GET /api/trips/:id` - returns trip's show page information containing its full detail, trip extras, trip's car's car mini module, car additional detail (plate, car guidelines), Host name / profile pic / trips count / create date / contact info, driver name / profile pic
-* `POST /api/trips` - create a trip. In addition to trip info, includes car mini module
-* `DELETE /api/trips/:id` - delete a trip. In addition to trip info, includes car mini module
-* `PATCH /api/trips/:id` - edit a trip. In addition to trip info, includes car mini module
+* `GET /api/trips/:id` - returns trip's show page information containing its full detail. Also pulls in associated IDs for its extras and car's Host.
+* `GET /api/trips` - all trips' subset of info (dates, driver ID, car ID).
+* `POST /api/trips` - create a trip.
+* `DELETE /api/trips/:id` - delete a trip.
+* `PATCH /api/trips/:id` - edit a trip.
 
 ### Car Reviews
-* `POST /api/reviews` - create a review. Lives on car show page (which includes full car information).
-* `DELETE /api/reviews/:id` - delete a review. Lives on car show page (which includes full car information).
-* `PATCH /api/reviews/:id` - edit a review. Lives on car show page (which includes full car information).
+* `GET /api/reviews` - all car review data. Filtered by car.
+* `POST /api/reviews` - create a review.
+* `DELETE /api/reviews/:id` - delete a review.
+* `PATCH /api/reviews/:id` - edit a review.
 
-### Car Likes
-* `POST /api/likes` - like a car
-* `DELETE /api/likes/:id` - unlike a car
-
-*Car mini-module includes this car information: make / model / year / location / daily rate, car images, car's trip count, car's host's badges, car's star rating
+### Car Favorites
+* `POST /api/favorites` - favorite a car
+* `DELETE /api/favorites/:id` - unfavorite a car
