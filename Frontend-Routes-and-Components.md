@@ -9,7 +9,7 @@
 * `/cars`
   * `SearchBarComponent`
   * `CarIndex` based on query string in URL
-    * `CarIndexItem`
+    * `CarIndexItem` which includes subset of car detail, button to favorite/unfavorite car, link to car show
   * `GoogleMapsComponent`
   * `FilterComponent` with all car features listed in `car_features`
   * `UserProfileLinkComponent`
@@ -17,8 +17,11 @@
   * `ProfileComponent`
   * `TripsIndex` based on user ID
     * `TripIndexItem`
-  * `FavoritesIndex` based on user ID
-    * `FavoritesIndexItem`
+    * `ReviewFormLink` for completed trips only
+    * `ReviewViewLink` for trips where user left a review. Links to car's show page which includes all reviews.
+    * `ReviewFormEditLink` for trips where user left a review.
+  * `CarIndex` based on user's favorited cars
+    * `CarIndexItem`
   * `UserProfileLinkComponent`
   * `SearchBarComponentMini` with location only
 * `/cars/:carId`
@@ -58,3 +61,14 @@
   * `UserProfileLinkComponent`
   * `SearchBarComponentMini`
   * `TripDelete`
+* `/reviews/new`
+  * `ReviewForm`
+  * `CarIndexItem`
+  * `UserProfileLinkComponent`
+  * `SearchBarComponentMini`
+* `/reviews/:reviewId/edit
+  * `ReviewForm`
+  * `CarIndexItem`
+  * `UserProfileLinkComponent`
+  * `SearchBarComponentMini`
+  * `ReviewDelete` button to delete review
