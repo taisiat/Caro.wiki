@@ -54,6 +54,11 @@
             1:{
                 id: 1,
                 star_rating: 5,
+                cleanliness_rating: 5,
+                maintenance_rating: 5,
+                communication_rating: 5,
+                convenience_rating: 5,
+                accuracy_rating: 5,
                 review: "This car is amazing!",
                 driver_id: 2,
                 car_id: 1,
