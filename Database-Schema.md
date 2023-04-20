@@ -2,19 +2,21 @@
 
 ## `users`
 
-|column name         | date type | details                   |   
-|--------------------|-----------|---------------------------|
-| `id`               | bigint    | not null, primary key     |   
-| `first_name`       | string    | not null                  |   
-| `last_name`        | string    | not null                  |    
-| `approved_to_drive`| boolean   | not null, default:false   |  
-| `email`            | string    | not null, indexed, unique |   
-| `phone_number`     | string    | not null                  |
-| `profile_pic_url`  | string    | not null                  |
-| `password_digest`  | string    | not null                  |   
-| `session_token`    | string    | not null, indexed, unique |   
-| `created_at`       | datetime  | not null                  |   
-| `updated_at`       | datetime  | not null                  |   
+|column name          | date type | details                   |   
+|---------------------|-----------|---------------------------|
+| `id`                | bigint    | not null, primary key     |   
+| `first_name`        | string    | not null                  |   
+| `last_name`         | string    | not null                  |    
+| `approved_to_drive` | boolean   | not null, default:false   |  
+| `is_superhost`      | boolean   | not null, default:false   |  
+| `is_clean_certified`| boolean   | not null, default:false   |  
+| `email`             | string    | not null, indexed, unique |   
+| `phone_number`      | string    | not null                  |
+| `profile_pic_url`   | string    | not null                  |
+| `password_digest`   | string    | not null                  |   
+| `session_token`     | string    | not null, indexed, unique |   
+| `created_at`        | datetime  | not null                  |   
+| `updated_at`        | datetime  | not null                  |   
 
 * index on `email`, unique: true
 * index on `session_token`, unique: true
@@ -35,8 +37,8 @@
 | `model`            | string    | not null                       |     
 | `year`             | integer   | not null                       |
 | `mpg`              | integer   | not null                       |
-| `doors`            | integer   | not null                       |
-| `seats`            | integer   | not null                       |
+| `doors_count`      | integer   | not null                       |
+| `seats_count`      | integer   | not null                       |
 | `category`         | string    | not null                       |
 | `automatic`        | boolean   | not null, default:true         |
 | `description`      | text      | not null                       |
@@ -134,7 +136,7 @@
 
 ***
 
-## `badges`
+## `badges` - depr due to fields living on users table
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
@@ -148,7 +150,7 @@
 
 ***
 
-## `user_badges` (joins table)
+## `user_badges` (joins table)  - depr due to fields living on users table
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
@@ -201,7 +203,7 @@
 
 ***
 
-## `extras`
+## `extras` - depr, out of scope
 
 |column name         | date type | details               |   
 |--------------------|-----------|-----------------------|
@@ -216,7 +218,7 @@
 
 ***
 
-## `trip_extras` (joins table)
+## `trip_extras` (joins table)  - depr, out of scope
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
