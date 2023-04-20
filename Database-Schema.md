@@ -89,15 +89,20 @@
 
 ## `car_reviews`
 
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |   
-| `star_rating`      | integer   | not null                       |
-| `review`           | text      | not null                       |
-| `driver_id`        | bigint    | not null, indexed, foreign key |   
-| `car_id`           | bigint    | not null, indexed, foreign key |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
+|column name             | date type | details                        |   
+|------------------------|-----------|--------------------------------|
+| `id`                   | bigint    | not null, primary key          |   
+| `star_rating`          | integer   | not null                       |
+| `cleanliness_rating`   | integer   | not null                       |
+| `maintenance_rating`   | integer   | not null                       |
+| `communication_rating` | integer   | not null                       |
+| `convenience_rating`   | integer   | not null                       |
+| `accuracy_rating`      | integer   | not null                       |
+| `review`               | text      | not null                       |
+| `driver_id`            | bigint    | not null, indexed, foreign key |   
+| `car_id`               | bigint    | not null, indexed, foreign key |   
+| `created_at`           | datetime  | not null                       |   
+| `updated_at`           | datetime  | not null                       |   
 
 * `driver_id` references `users`
 * index on `driver_id`
