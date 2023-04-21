@@ -7,7 +7,7 @@
 | `id`                | bigint    | not null, primary key     |   
 | `first_name`        | string    | not null                  |   
 | `last_name`         | string    | not null                  |    
-| `approved_to_drive` | boolean   | not null, default:false   |  
+| `approved_to_drive` | boolean   | not null, default:true    |  
 | `is_superhost`      | boolean   | not null, default:false   |  
 | `is_clean_certified`| boolean   | not null, default:false   |  
 | `email`             | string    | not null, indexed, unique |   
