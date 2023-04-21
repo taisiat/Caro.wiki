@@ -12,7 +12,6 @@
 | `is_clean_certified`| boolean   | not null, default:false   |  
 | `email`             | string    | not null, indexed, unique |   
 | `phone_number`      | string    | not null                  |
-| `profile_pic_url`   | string    |                           |
 | `password_digest`   | string    | not null                  |   
 | `session_token`     | string    | not null, indexed, unique |   
 | `created_at`        | datetime  | not null                  |   
@@ -238,7 +237,7 @@
 
 ***
 
-## `car_images`
+## `car_images` - not needed
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
@@ -254,7 +253,7 @@
 
 ***
 
-## `icons`
+## `icons`  - not needed
 
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
