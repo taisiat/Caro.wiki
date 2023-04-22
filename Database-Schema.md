@@ -11,7 +11,7 @@
 | `is_superhost`      | boolean   | not null, default:false   |  
 | `is_clean_certified`| boolean   | not null, default:false   |  
 | `email`             | string    | not null, indexed, unique |   
-| `phone_number`      | string    | not null                  |
+| `phone_number`      | string    |                           |
 | `password_digest`   | string    | not null                  |   
 | `session_token`     | string    | not null, indexed, unique |   
 | `created_at`        | datetime  | not null                  |   
