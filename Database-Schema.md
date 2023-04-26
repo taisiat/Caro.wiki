@@ -67,12 +67,7 @@
 | `status`           | string    | not null                       | 
 | `start_date`       | datetime  | not null                       |
 | `end_date`         | datetime  | not null                       |
-| `start_hour`       | integer   | not null                       |
-| `end_hour`         | integer   | not null                       |
-| `delivery_info`    | text      | not null                       |
 | `protection_plan`  | string    | not null                       |
-| `payment_method`   | string    | not null                       |
-| `price`            | integer   | not null                       |      
 | `driver_id`        | bigint    | not null, indexed, foreign key |   
 | `car_id`           | bigint    | not null, indexed, foreign key |   
 | `created_at`       | datetime  | not null                       |   
@@ -84,7 +79,6 @@
 * `car_id` references `cars`
 * index on `car_id`
 * belongs_to `car`
-* has_many `extras`
 
 ***
 
