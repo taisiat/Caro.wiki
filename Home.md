@@ -1,6 +1,6 @@
 Welcome to the Caro wiki!
 
-[Caro Heroku] (not live yet)
+https://caro.herokuapp.com/
 
 + [MVP List](mvp-list)
 + [Database Schema](database-schema)
