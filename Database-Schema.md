@@ -82,7 +82,7 @@
 
 ***
 
-## `car_reviews`
+## `reviews`
 
 |column name             | date type | details                        |   
 |------------------------|-----------|--------------------------------|
@@ -93,7 +93,7 @@
 | `communication_rating` | integer   | not null                       |
 | `convenience_rating`   | integer   | not null                       |
 | `accuracy_rating`      | integer   | not null                       |
-| `review`               | text      | not null                       |
+| `comment`              | text      | not null                       |
 | `driver_id`            | bigint    | not null, indexed, foreign key |   
 | `car_id`               | bigint    | not null, indexed, foreign key |   
 | `created_at`           | datetime  | not null                       |   
