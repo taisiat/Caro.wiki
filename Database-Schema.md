@@ -64,7 +64,6 @@
 |column name         | date type | details                        |   
 |--------------------|-----------|--------------------------------|
 | `id`               | bigint    | not null, primary key          |  
-| `total_price`      | integer   | not null                       | 
 | `start_date`       | datetime  | not null                       |
 | `end_date`         | datetime  | not null                       |
 | `protection_plan`  | string    | not null                       |
