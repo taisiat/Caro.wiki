@@ -86,7 +86,6 @@
 |column name             | date type | details                        |   
 |------------------------|-----------|--------------------------------|
 | `id`                   | bigint    | not null, primary key          |   
-| `star_rating`          | integer   | not null                       |
 | `cleanliness_rating`   | integer   | not null                       |
 | `maintenance_rating`   | integer   | not null                       |
 | `communication_rating` | integer   | not null                       |
