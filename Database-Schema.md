@@ -20,10 +20,11 @@
 * index on `email`, unique: true
 * index on `session_token`, unique: true
 * has_many `trips`
-* has_many `car_favorites`
-* has_many `car_reviews`
+* has_many `favorites`
+* has_many `reviews`
+* has_many `reviews_for_own_cars`
 * has_many `cars`
-* has_many `badges`
+* has_one_attached `photo`
 
 ***
 
@@ -53,9 +54,8 @@
 * index on `host_id`
 * belongs_to `host`
 * has_many `trips`
-* has_many `car_reviews`
-* has_many `features`
-* has_many `car_images`
+* has_many `reviews`
+* has_many_attached `photos`
 
 ***
 
@@ -124,137 +124,3 @@
 * index on `car_id`
 * belongs_to `car`
 * `car_id` unique within scope of `driver_id`
-
-***
-
-## `badges` - depr due to fields living on users table
-
-|column name         | date type | details               |   
-|--------------------|-----------|-----------------------|
-| `id`               | bigint    | not null, primary key |  
-| `title`            | string    | not null              |   
-| `description`      | text      | not null              |   
-| `created_at`       | datetime  | not null              |   
-| `updated_at`       | datetime  | not null              |   
-
-* has_one `icon`
-
-***
-
-## `user_badges` (joins table)  - depr due to fields living on users table
-
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |  
-| `user_id`          | bigint    | not null, indexed, foreign key |   
-| `badge_id`         | bigint    | not null, indexed, foreign key |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
- 
-* `user_id` references `users`
-* index on `user_id`
-* belongs_to `user`
-* `badge_id` references `badges`
-* index on `badge_id`
-* belongs_to `badge`
-* `badge_id` unique within scope of `user_id`
-
-***
-
-## `features`
-
-|column name         | date type | details               |   
-|--------------------|-----------|-----------------------|
-| `id`               | bigint    | not null, primary key |   
-| `title`            | string    | not null              |   
-| `created_at`       | datetime  | not null              |   
-| `updated_at`       | datetime  | not null              |   
-
-* has_one `icon`
-
-***
-
-## `car_features` (joins table)
-
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |  
-| `car_id`           | bigint    | not null, indexed, foreign key |   
-| `feature_id`       | bigint    | not null, indexed, foreign key |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
- 
-* `car_id` references `cars`
-* index on `car_id`
-* belongs_to `car`
-* `feature_id` references `features`
-* index on `feature_id`
-* belongs_to `feature`
-* `feature_id` unique within scope of `car_id`
-
-***
-
-## `extras` - depr, out of scope
-
-|column name         | date type | details               |   
-|--------------------|-----------|-----------------------|
-| `id`               | bigint    | not null, primary key |   
-| `title`            | string    | not null              |   
-| `description`      | text      |                       | 
-| `price`            | integer   | not null              |     
-| `created_at`       | datetime  | not null              |   
-| `updated_at`       | datetime  | not null              |   
-
-* has_one `icon`
-
-***
-
-## `trip_extras` (joins table)  - depr, out of scope
-
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |  
-| `trip_id`          | bigint    | not null, indexed, foreign key |   
-| `extra_id`         | bigint    | not null, indexed, foreign key |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
- 
-* `trip_id` references `trips`
-* index on `trip_id`
-* belongs_to `trip`
-* `extra_id` references `extras`
-* index on `extra_id`
-* belongs_to `extra`
-* `extra_id` unique within scope of `trip_id`
-
-***
-
-## `car_images` - not needed
-
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |  
-| `car_id`           | bigint    | not null, indexed, foreign key |   
-| `image_url`        | string    | not null                       |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
- 
-* `car_id` references `cars`
-* index on `car_id`
-* belongs_to `car`
-
-***
-
-## `icons`  - not needed
-
-|column name         | date type | details                        |   
-|--------------------|-----------|--------------------------------|
-| `id`               | bigint    | not null, primary key          |  
-| `icon_id`          | bigint    | not null, indexed, foreign key |   
-| `image_url`        | string    | not null                       |   
-| `created_at`       | datetime  | not null                       |   
-| `updated_at`       | datetime  | not null                       |   
- 
-* `icon_id` references `extras` and `features` and `badges` (polymorphic)
-* index on `icon_id`
-* belongs_to `extra` and `feature` and `badge`
