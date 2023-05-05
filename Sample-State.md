@@ -13,6 +13,10 @@
                 phone_number: "111-111-1111",
                 profile_pic_url: "https://i.imgur.com/example.jpg",
                 created_at: "2021-05-01T00:00:00.000Z"
+                hosted_cars_count : 4,
+                trips_count: 35,
+                photos_url: "example",
+                user_rating: "4.03"
             }
         },
 		cars: {
@@ -31,8 +35,20 @@
                 daily_rate: 1000,
                 location: [37.92836210660829, -122.35291441475073],
                 active: true,
-                host_id: 1
-                created_at: "2021-05-01T00:00:00.000Z"
+                host_id: 1,
+                avg_accuracy_rating: "5.0",
+                avg_cleanliness_rating: "5.0",
+                avg_communication_rating: "5.0",
+                avg_convenience_rating: "5.0",
+                avg_maintenance_rating: "5.0",
+                created_at: "2021-05-01T00:00:00.000Z",
+                host: {},
+                photosUrl: "example",
+                reviews: {
+                   1: {
+                     driver:{}
+                   } 
+               }
             }
         },
         trips: {
@@ -52,7 +68,7 @@
                 created_at: "2021-05-01T00:00:00.000Z"
             }
         },
-        carReviews: {
+        reviews: {
             1:{
                 id: 1,
                 star_rating: 5,
@@ -67,96 +83,34 @@
                 created_at: "2021-05-01T00:00:00.000Z"
             }
         },
-        carFavorites: {
+        favorites: {
             1: {
                 id: 1,
                 driver_id: 2,
                 car_id: 1
+                driver: {},
+                car: {
+                   host: {}
+               }
             }
         },
-        badges: {
-            1: {
-                id: 1,
-                title: "All-Star Hosts",
-                description: "All-Star Hosts are the most experienced and responsive hosts on Turo. These outstanding hosts have completed at least 10 trips in the last year, and consistently go the extra mile, earning excellent reviews from guests."
-            },
-            2: {
-                id: 2,
-                title: "Cleaning & disinfection training",
-                description: "This host has completed training on enhanced cleaning and disinfection practices that use the latest recommendations compiled from the CDC, EPA, WHO, and vehicle detailing experts."
-            }
-        },
-        userBadges:{
-            1: {
-                id: 1,
-                user_id: 1,
-                badge_id: 1
-            }
-        },
-        features: {
-            1: {
-                id: 1,
-                title: "Must be 21+ to book"
-            }
-            2: {
-                id: 2,
-                title: "Backup camera"
-            }
-        },
-        carFeatures:{
-            1: {
-                id: 1,
-                car_id: 1,
-                feature_id: 1
-            }
-        },
-        extras: {
-            1: {
-                id: 1,
-                title: "Child safety seat",
-                description: "",
-                price: 35
-            },
-            2: {
-                id: 2,
-                title: "Prepaid refuel",
-                description: "Save time, make drop-off a breeze, and avoid additional fees by adding this Extra, which allows you to return my car at any fuel level. Price includes up to a full tank of gas.",
-                price: 80
-            }
-        },
-        tripExtras:{
-            1: {
-                id: 1,
-                trip_id: 1,
-                extra_id: 1
-            }
-        },
-        carImages: {
-            1: {
-                id: 1,
-                car_id: 1,
-                image_url: "https://i.imgur.com/example.jpg"
-            }
-        },
-        icons: {
-            1: {
-                id: 1,
-                icon_id: 1,
-                image_url: "https://i.imgur.com/example.jpg"
-            }
-        }
-	},
 	session: {
-		currentUser: 1
+		user: {
+                id: 1,
+                first_name: "Vin",
+                last_name: "Diesel",
+                approved_to_drive: false,
+                is_superhost: true,
+                is_clean_certified: true,
+                email: "vin@diesel.com",
+                phone_number: "111-111-1111",
+                profile_pic_url: "https://i.imgur.com/example.jpg",
+                created_at: "2021-05-01T00:00:00.000Z"
+                hosted_cars_count : 4,
+                trips_count: 35,
+                photos_url: "example",
+                user_rating: "4.03"
+             }
 	},
-	ui: {
-		modalOpen: true
-	},
-	errors: {
-		userErrors: [],
-		sessionErrors: [],
-		tripErrors: [],
-        carReviewErrors: [],
-	}
 }
 ```
